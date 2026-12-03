@@ -1,0 +1,162 @@
+:root {
+  --bg: #eef4ea;
+  --paper: #f9fbf6;
+  --ink: #15261c;
+  --muted: #5d6e62;
+  --line: #cddbc8;
+  --green: #1d7a4b;
+  --green-dark: #135637;
+  --seed: #2a2a1c;
+  --like: #1d7a4b;
+  --dislike: #b3412e;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+h1 {
+  font-family: "Gowun Batang", "Batang", serif;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.lead { margin: 0 0 40px; color: var(--muted); font-size: 1.05rem; }
+
+/* 검색 입력: 문장 그대로 크게, 아래에 멜론 껍질 줄무늬 */
+#query {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 600;
+  padding: 8px 0;
+  color: var(--ink);
+  outline: none;
+}
+#query::placeholder { color: #9aad9f; font-weight: 500; }
+
+.stripe {
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(100deg, #1d7a4b 0 14px, #6cb774 14px 22px, #1d7a4b 22px 26px, #a6d6a3 26px 34px);
+  transition: transform .2s ease;
+  transform-origin: left;
+}
+#query:focus + .stripe { transform: scaleY(1.5); }
+
+.controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  margin-top: 20px;
+}
+.controls label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .95rem; }
+
+select {
+  font: inherit; color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+button { font: inherit; cursor: pointer; }
+
+button.primary {
+  margin-left: auto;
+  background: var(--green); color: #fff;
+  border: 0; border-radius: 999px;
+  padding: 10px 28px; font-weight: 700;
+}
+button.primary:hover { background: var(--green-dark); }
+
+button.ghost {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 4px 14px; font-size: .9rem;
+}
+button.ghost:hover { border-color: var(--dislike); color: var(--dislike); }
+
+:focus-visible { outline: 3px solid #f0a52b; outline-offset: 2px; }
+
+.examples { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .95rem; }
+.examples button {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 14px; color: var(--ink); font-size: .92rem;
+}
+.examples button:hover { border-color: var(--green); color: var(--green); }
+
+/* 결과 */
+#results-area { margin-top: 56px; }
+
+.notice {
+  background: #fff4dc; border: 1px solid #ecd49a; border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 16px;
+}
+
+.results { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--seed); }
+
+.song {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 4px 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.song.liked { background: linear-gradient(90deg, #dff0da, transparent 70%); }
+.song.disliked { opacity: .55; }
+
+.song .num { grid-row: 1 / 3; font-family: "Gowun Batang", serif; font-size: 2rem; line-height: 1; color: var(--green); }
+.song .title { font-weight: 700; font-size: 1.15rem; }
+.song .artist { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: .98rem; }
+.song .desc { grid-column: 2; color: #2d3f33; max-width: 60ch; }
+.song .meta { grid-column: 2; font-size: .88rem; color: var(--muted); }
+.song .meta .tag { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; margin-right: 6px; }
+
+.rate { grid-column: 3; grid-row: 1 / 4; display: flex; gap: 8px; align-items: start; }
+.rate button {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--paper); font-size: 1.2rem;
+}
+.rate button:hover { border-color: var(--seed); }
+.rate button[aria-pressed="true"].up { background: var(--like); border-color: var(--like); }
+.rate button[aria-pressed="true"].down { background: var(--dislike); border-color: var(--dislike); }
+
+.hint { color: var(--muted); font-size: .92rem; margin: 14px 0 32px; }
+
+.feedback-box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.feedback-head { display: flex; justify-content: space-between; align-items: center; }
+.feedback-head h2 { margin: 0; font-size: 1.1rem; }
+.feedback-box p { margin: 8px 0; }
+.last-query { color: var(--muted); font-size: .95rem; }
+.list { color: var(--muted); margin-left: 6px; }
+
+footer { max-width: 760px; margin: 0 auto; padding: 24px 24px 56px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  main { padding-top: 48px; }
+  .song { grid-template-columns: 36px 1fr; }
+  .song .num { font-size: 1.5rem; }
+  .rate { grid-column: 2; grid-row: auto; margin-top: 8px; }
+  button.primary { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe { transition: none; }
+}

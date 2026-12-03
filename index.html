@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>멜론 2026 분위기 검색</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>오늘은 어떤 노래가<br>듣고 싶으세요?</h1>
+      <p class="lead">멜론 2026 TOP 1000 중에서, 지금 기분에 맞는 곡을 문장으로 찾아보세요.</p>
+
+      <form id="search-form" autocomplete="off">
+        <label class="sr-only" for="query">검색 문장</label>
+        <input id="query" type="text" placeholder="비 오는 날 퇴근길에 듣기 좋은 노래" maxlength="100">
+        <div class="stripe" aria-hidden="true"></div>
+
+        <div class="controls">
+          <label>추천 곡 수
+            <select id="count">
+              <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+            </select>
+          </label>
+          <label>장르
+            <select id="genre"></select>
+          </label>
+          <button type="submit" class="primary">검색</button>
+        </div>
+      </form>
+
+      <div class="examples" id="examples">
+        <span>이런 문장은 어때요?</span>
+      </div>
+    </header>
+
+    <section id="results-area" hidden>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <ol id="results" class="results"></ol>
+      <p class="hint">평가는 다음 검색부터 추천에 반영돼요. 위 목록은 다음 검색 전까지 그대로 유지됩니다.</p>
+
+      <div class="feedback-box">
+        <div class="feedback-head">
+          <h2>누적 피드백</h2>
+          <button type="button" id="reset" class="ghost">전체 초기화</button>
+        </div>
+        <p id="last-query" class="last-query"></p>
+        <p><strong>좋아요 <span id="like-count">0</span>곡</strong> <span id="like-list" class="list">없음</span></p>
+        <p><strong>싫어요 <span id="dislike-count">0</span>곡</strong> <span id="dislike-list" class="list">없음</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>검색 문장과 곡 설명의 글자 겹침으로 비슷한 곡을 찾아요. 장르 중 '예측' 표시는 설명 문장으로 추정한 값이라 틀릴 수 있어요.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
